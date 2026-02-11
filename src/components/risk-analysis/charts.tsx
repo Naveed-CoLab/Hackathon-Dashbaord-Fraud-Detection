@@ -65,7 +65,7 @@ export function RiskFactorPieChart({ transactions }: { transactions: Transaction
               cy="50%"
               labelLine={false}
               label={({ name, percent }) =>
-                `${name}: ${(percent * 100).toFixed(0)}%`
+                `${name || ""}: ${((percent || 0) * 100).toFixed(0)}%`
               }
               outerRadius={90}
               fill="#8884d8"
@@ -284,8 +284,8 @@ export function RiskScoreComparison({ transactions }: { transactions: Transactio
                 fontSize: "12px",
               }}
               cursor={{ strokeDasharray: "3 3" }}
-              formatter={(value: number, name: string) => [
-                name === "amount" ? `$${value.toFixed(2)}` : value,
+              formatter={(value, name) => [
+                name === "amount" ? `$${Number(value || 0).toFixed(2)}` : value,
                 name === "amount" ? "Amount" : "Guardian Score",
               ]}
             />

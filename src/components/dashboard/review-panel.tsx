@@ -290,7 +290,7 @@ export function ReviewPanel({
             value={
               <Badge
                 variant="outline"
-                className={`${getAIRiskBadgeClasses(transaction.ai_risk_factor)} text-[11px] font-medium px-2 py-0`}
+                className={`${getAIRiskBadgeClasses(transaction.ai_risk_factor || null)} text-[11px] font-medium px-2 py-0`}
               >
                 {transaction.ai_risk_factor ?? "Pending"}
               </Badge>

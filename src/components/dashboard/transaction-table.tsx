@@ -229,14 +229,14 @@ export function TransactionTable({
                   <TableCell className="text-center py-3">
                     <Badge
                       variant="outline"
-                      className={`${getAIRiskBadgeClasses(txn.ai_risk_factor)} text-[11px] font-medium px-2 py-0.5`}
+                      className={`${getAIRiskBadgeClasses(txn.ai_risk_factor || null)} text-[11px] font-medium px-2 py-0.5`}
                     >
                       {txn.ai_risk_factor ?? "—"}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-center py-3">
                     <span
-                      className={`inline-flex items-center justify-center w-8 h-8 rounded-lg text-[11px] font-bold ${getRiskScoreClasses(txn.ai_score)}`}
+                      className={`inline-flex items-center justify-center w-8 h-8 rounded-lg text-[11px] font-bold ${getRiskScoreClasses(txn.ai_score || null)}`}
                     >
                       {txn.ai_score ?? "—"}
                     </span>
@@ -299,7 +299,7 @@ export function TransactionTable({
                   <span className="text-slate-500">Risk:</span>
                   <Badge
                     variant="outline"
-                    className={`${getAIRiskBadgeClasses(txn.ai_risk_factor)} text-[10px] font-medium px-1.5 py-0`}
+                    className={`${getAIRiskBadgeClasses(txn.ai_risk_factor ?? null)} text-[10px] font-medium px-1.5 py-0`}
                   >
                     {txn.ai_risk_factor ?? "—"}
                   </Badge>
